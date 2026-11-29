@@ -72,6 +72,14 @@ const focus = [
 						<a class="btn" href={book} data-book>Book 20 minutes <span>→</span></a>
 					</div>
 				</div>
+				<div class="clients">
+					<p>Teams we've worked with</p>
+					<ul>
+						<li><img src={`${base}clients/careem.svg`} alt="Careem" class="careem" /></li>
+						<li><img src={`${base}clients/healf.svg`} alt="Healf" class="healf" /></li>
+						<li><img src={`${base}clients/skyral.svg`} alt="Skyral" class="skyral" /></li>
+					</ul>
+				</div>
 			</div>
 		</section>
 
@@ -193,12 +201,24 @@ const focus = [
 		.nav.top nav{color:rgba(246,240,228,.82)}
 		.nav.top nav a:hover{color:var(--paper)}
 		h1{font-size:clamp(3.2rem,min(11.4vw,16.5vh),12rem);font-weight:600;line-height:.88;letter-spacing:-.055em;margin-left:-.05em;max-width:12ch}
-		.hero-row{margin-top:clamp(24px,3vw,44px)}
+		.hero-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);margin-top:clamp(24px,3vw,44px)}
 		.lede p{font-size:clamp(20px,1.9vw,27px);line-height:1.25;letter-spacing:-.02em;max-width:30ch;font-weight:500}
 		/* Wide enough that the first paragraph sits on two lines on desktop. */
 		.lede p:first-child{max-width:37ch}
 		.lede .soft{font-size:clamp(17px,1.35vw,20px);font-weight:400;letter-spacing:-.005em;line-height:1.45;color:var(--muted);max-width:40ch;margin-top:16px}
 		.cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
+		/* Client names are centred in the right half of the hero row on desktop and flow under the CTA on small screens.
+		   The logos live in public/clients/. */
+		.clients{align-self:end;justify-self:center;text-align:center}
+		.clients p{font:500 14px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:18px}
+		.clients ul{list-style:none;display:flex;justify-content:center;gap:clamp(32px,4vw,72px);padding-top:22px;border-top:1px solid rgba(255,255,255,.35)}
+		/* --h is the logo height. 55px is the booking button's height: the padding puts the logos' middle level with the button's. */
+		.clients ul{--h:clamp(24px,2.4vw,36px);align-items:center;padding-bottom:calc((55px - var(--h)) / 2)}
+		.clients li{display:flex}
+		.clients img{display:block;height:var(--h);width:auto}
+		/* The logos differ in how much of their box is ink, so each is scaled to look the same size. */
+		.clients .healf{height:calc(var(--h) * .9)}
+		.clients .skyral{height:calc(var(--h) * 1.1)}
 		.lockup{font-size:clamp(2.6rem,5vw,4.75rem);font-weight:600;line-height:1;letter-spacing:-.045em;color:var(--green);margin-bottom:clamp(36px,4.2vw,64px)}
 		.lockup .leaf{margin-right:.28em}
 
@@ -281,6 +301,8 @@ const focus = [
 			.own-list{grid-template-columns:1fr 1fr}
 			.events li{border-right:0;border-bottom:1px solid var(--rule)}.events li:last-child{border-bottom:0}
 			.team{gap:36px}
+			.hero-row{grid-template-columns:minmax(0,1fr)}
+			.clients{justify-self:start;text-align:left;margin-top:24px}.clients ul{justify-content:flex-start}
 		}
 		@media (max-width:520px){.own-list{grid-template-columns:1fr}.live li,.focus dl div{grid-template-columns:1fr;gap:4px}}
 		@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}

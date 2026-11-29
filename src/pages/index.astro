@@ -332,7 +332,9 @@ const focus = [
 				g.textAlign = 'right'; g.textBaseline = 'middle';
 				[70, 80, 90, 100].forEach((v) => { g.strokeStyle = 'rgba(18,36,28,.1)'; g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(w - R, Y(v)); g.stroke(); g.fillText(v + '%', L - 10, Y(v)); });
 				g.textBaseline = 'alphabetic';
-				[1, 25, 50, 75, 100].forEach((d) => { g.textAlign = d === 1 ? 'left' : d === 100 ? 'right' : 'center'; g.fillText('Day ' + d, X(d), h - 8); });
+				// On narrow screens five labels don't fit, so show only the two ends.
+				const narrow = (w - L - R) / 4 < g.measureText('Day 100').width + 16;
+				(narrow ? [1, 100] : [1, 25, 50, 75, 100]).forEach((d) => { g.textAlign = d === 1 ? 'left' : d === 100 ? 'right' : 'center'; g.fillText('Day ' + d, X(d), h - 8); });
 				E.forEach(([t]) => { if (day < t) return; g.strokeStyle = 'rgba(18,36,28,.45)'; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(X(t), T); g.lineTo(X(t), h - B); g.stroke(); g.setLineDash([]); });
 				const line = (f, col, lw, label) => {
 					g.beginPath(); g.moveTo(X(1), Y(f(1)));
